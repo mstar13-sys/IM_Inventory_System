@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Hardware Shop System</title>
+
+<style>
+
+/* ===== GLOBAL ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    display:flex;
+    background:#f4f6f9;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    width:230px;
+    height:100vh;
+    background:#1e293b;
+    color:white;
+    position:fixed;
+}
+
+.sidebar h2{
+    text-align:center;
+    padding:20px;
+    border-bottom:1px solid #334155;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar ul li{
+    padding:15px 20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.sidebar ul li:hover{
+    background:#334155;
+}
+
+.logout{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    background:#dc2626;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main{
+    margin-left:230px;
+    width:100%;
+    padding:20px;
+}
+
+.header{
+    background:white;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:20px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* ===== DASHBOARD CARDS ===== */
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    flex:1;
+    min-width:200px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+/* ===== TABLE ===== */
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+th, td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#1e293b;
+    color:white;
+}
+
+button{
+    padding:6px 12px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.add-btn{
+    background:#16a34a;
+    color:white;
+    margin-bottom:10px;
+}
+
+.edit{
+    background:#2563eb;
+    color:white;
+}
+
+.delete{
+    background:#dc2626;
+    color:white;
+}
+
+/* ===== PAGE SWITCH ===== */
+.page{
+    display:none;
+}
+
+.active{
+    display:block;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<div class="sidebar">
+    <h2>Hardware Shop</h2>
+
+    <ul>
+        <li onclick="showPage('dashboard')">Dashboard</li>
+        <li onclick="showPage('products')">Products</li>
+        <li onclick="showPage('suppliers')">Suppliers</li>
+        <li class="logout" onclick="logout()">Logout</li>
+    </ul>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main">
+
+<div class="header">
+    <h2 id="title">Dashboard</h2>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="page active">
+
+<div class="cards">
+    <div class="card">
+        <h3>Total Products</h3>
+        <p>120 Items</p>
+    </div>
+
+    <div class="card">
+        <h3>Suppliers</h3>
+        <p>15 Companies</p>
+    </div>
+
+    <div class="card">
+        <h3>Sales Today</h3>
+        <p>₱12,500</p>
+    </div>
+</div>
+
+</div>
+
+<!-- PRODUCTS -->
+<div id="products" class="page">
+
+<button class="add-btn">+ Add Product</button>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Product</th>
+<th>Category</th>
+<th>Price</th>
+<th>Action</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>Gaming Mouse</td>
+<td>Accessories</td>
+<td>₱1,200</td>
+<td>
+<button class="edit">Edit</button>
+<button class="delete">Delete</button>
+</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>SSD 512GB</td>
+<td>Storage</td>
+<td>₱3,000</td>
+<td>
+<button class="edit">Edit</button>
+<button class="delete">Delete</button>
+</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- SUPPLIERS -->
+<div id="suppliers" class="page">
+
+<button class="add-btn">+ Add Supplier</button>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Supplier Name</th>
+<th>Contact</th>
+<th>Address</th>
+<th>Action</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td>TechSource Inc.</td>
+<td>09123456789</td>
+<td>Cebu City</td>
+<td>
+<button class="edit">Edit</button>
+<button class="delete">Delete</button>
+</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>PC Express Supply</td>
+<td>09987654321</td>
+<td>Manila</td>
+<td>
+<button class="edit">Edit</button>
+<button class="delete">Delete</button>
+</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+
+function showPage(page){
+    document.querySelectorAll('.page')
+        .forEach(p => p.classList.remove('active'));
+
+    document.getElementById(page)
+        .classList.add('active');
+
+    document.getElementById('title').innerText =
+        page.charAt(0).toUpperCase() + page.slice(1);
+}
+
+function logout(){
+    alert("Logged out successfully!");
+    location.reload();
+}
+
+</script>
+
+</body>
+</html>
